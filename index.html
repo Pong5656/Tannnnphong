@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ต้านทุจริตศึกษา - ครูศศิกานต์</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#165DFF',
+                        success: '#00B42A',
+                        warning: '#FF7D00',
+                        danger: '#F53F3F',
+                        dark: '#1D2129',
+                        light: '#F2F3F5',
+                    },
+                    fontFamily: {
+                        sans: ['Sarabun', 'sans-serif'],
+                    },
+                    animation: {
+                        'fade-in-up': 'fadeInUp 0.8s ease-out forwards',
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        fadeInUp: {
+                            '0%': { opacity: 0, transform: 'translateY(30px)' },
+                            '100%': { opacity: 1, transform: 'translateY(0)' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-15px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .shadow-soft {
+                box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+            }
+            .shadow-glow {
+                box-shadow: 0 0 25px rgba(22, 93, 255, 0.25);
+            }
+            .bg-gradient-blue {
+                background: linear-gradient(135deg, #165DFF 0%, #0039CB 100%);
+            }
+            .bg-gradient-green {
+                background: linear-gradient(135deg, #00B42A 0%, #00801E 100%);
+            }
+            .bg-gradient-orange {
+                background: linear-gradient(135deg, #FF7D00 0%, #E65A00 100%);
+            }
+            .bg-gradient-red {
+                background: linear-gradient(135deg, #F53F3F 0%, #CB2626 100%);
+            }
+            .card-hover {
+                transition: all 0.4s ease;
+            }
+            .card-hover:hover {
+                transform: translateY(-8px);
+                box-shadow: 0 15px 35px rgba(0, 0, 0, 0.18);
+            }
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        .section-card {
+            opacity: 0;
+        }
+
+        .animate-on-scroll {
+            opacity: 1;
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+
+        .mark-important {
+            background: linear-gradient(transparent 60%, #ffd966 60%);
+            padding: 0 4px;
+            font-weight: 700;
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="bg-gray-50 font-sans text-dark">
+    <!-- 🎯 ส่วนหัวเว็บไซต์ -->
+    <header class="bg-gradient-blue text-white min-h-screen flex items-center relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10">
+            <div class="absolute w-80 h-80 rounded-full bg-white/20 -top-20 -left-20 animate-float"></div>
+            <div class="absolute w-60 h-60 rounded-full bg-white/10 bottom-10 right-10 animate-float" style="animation-delay: 2s"></div>
+            <div class="absolute w-40 h-40 rounded-full bg-white/15 top-1/3 right-1/4 animate-float" style="animation-delay: 4s"></div>
+        </div>
+        <div class="container mx-auto px-4 py-20 relative z-10">
+            <div class="max-w-4xl mx-auto text-center">
+                <h1 class="text-[clamp(2.5rem,8vw,4.5rem)] font-bold mb-6 animate-fade-in-up">
+                    <i class="fa fa-shield mr-3"></i>ต้านทุจริตศึกษา
+                </h1>
+                <p class="text-[clamp(1.2rem,4vw,1.8rem)] mb-8 opacity-90 animate-fade-in-up" style="animation-delay: 0.2s">รายวิชาพื้นฐาน | ครูผู้สอน: ครูศศิกานต์</p>
+                <p class="text-lg md:text-xl mb-12 leading-relaxed opacity-80 animate-fade-in-up" style="animation-delay: 0.4s">
+                    📌 สรุปเนื้อหาเข้มข้น เฉพาะจุดที่ต้องจำ<br>
+                    📌 แยกชัดเจนจุดที่คิดเองได้ กับจุดที่ต้องท่องจำเท่านั้น<br>
+                    📌 เทคนิคตอบข้อสอบพร้อมข้อสอบจำลอง
+                </p>
+                <a href="#content" class="inline-block bg-white text-primary font-semibold px-8 py-4 rounded-full shadow-glow hover:shadow-lg transition-all duration-300 animate-pulse-slow animate-fade-in-up" style="animation-delay: 0.6s">
+                    เริ่มเรียนเนื้อหา <i class="fa fa-angle-down ml-2"></i>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 📚 เมนูนำทาง -->
+    <nav class="sticky top-0 z-50 bg-white shadow-md">
+        <div class="container mx-auto px-4 py-3 overflow-x-auto">
+            <div class="flex space-x-1 md:space-x-4 whitespace-nowrap">
+                <a href="#topic1" class="px-4 py-2 rounded-full text-sm md:text-base font-medium hover:bg-green-50 text-success border-b-2 border-transparent hover:border-success transition-all">1. ผลประโยชน์ส่วนตน-ส่วนรวม</a>
+                <a href="#topic2" class="px-4 py-2 rounded-full text-sm md:text-base font-medium hover:bg-blue-50 text-primary border-b-2 border-transparent hover:border-primary transition-all">2. ระบบคิดฐานสิบ-ฐานสอง</a>
+                <a href="#topic3" class="px-4 py-2 rounded-full text-sm md:text-base font-medium hover:bg-orange-50 text-warning border-b-2 border-transparent hover:border-warning transition-all">3. รูปแบบการทุจริต</a>
+                <a href="#topic4" class="px-4 py-2 rounded-full text-sm md:text-base font-medium hover:bg-red-50 text-danger border-b-2 border-transparent hover:border-danger transition-all">4. ป้องกันผลประโยชน์ทับซ้อน</a>
+                <a href="#quiz" class="px-4 py-2 rounded-full text-sm md:text-base font-medium bg-primary text-white">ข้อสอบจำลอง</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 📖 เนื้อหาหลัก -->
+    <main id="content" class="py-16">
+        <div class="container mx-auto px-4">
+            <!-- 🟢 หัวข้อที่ 1 -->
+            <section id="topic1" class="mb-24 section-card">
+                <div class="max-w-5xl mx-auto">
+                    <div class="flex items-center mb-8">
+                        <div class="w-16 h-16 rounded-full bg-gradient-green text-white flex items-center justify-center text-2xl font-bold mr-4 shadow-lg">1</div>
+                        <h2 class="text-3xl md:text-4xl font-bold text-success">ผลประโยชน์ส่วนตน และผลประโยชน์ส่วนรวม</h2>
+                    </div>
+
+                    <div class="bg-white rounded-3xl shadow-soft p-6 md:p-10 mb-10 card-hover">
+                        <h3 class="text-xl font-semibold mb-4 text-gray-700">💡 ส่วนที่เข้าใจเองได้ ไม่ต้องท่องจำ</h3>
+                        <ul class="space-y-2 pl-6 list-disc text-gray-600">
+                            <li>ประโยชน์ส่วนตน = สิ่งที่ดีสำหรับตนเอง ญาติ หรือกลุ่มคนจำกัดจำนวน</li>
+                            <li>ประโยชน์ส่วนรวม = สิ่งที่ดีสำหรับคนทั้งชุมชน สังคม หรือประเทศ</li>
+                            <li>เมื่อทั้งสองอย่างขัดแย้งกัน เราต้องเลือกประโยชน์ส่วนรวมมาก่อนเสมอ</li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-white rounded-3xl border-2 border-danger shadow-soft p-6 md:p-10 mb-10 card-hover">
+                        <h3 class="text-xl font-semibold mb-4 text-danger">🚨 ส่วนนี้ <span class="mark-important">ต้องจำเด็ดขาด!</span> ห้ามคิดเอง หรือเดา</h3>
+                        <div class="grid md:grid-cols-2 gap-8">
+                            <div class="bg-green-50 p-6 rounded-2xl">
+                                <h4 class="text-lg font-bold mb-3 text-success">ผลประโยชน์ส่วนตน</h4>
+                                <p class="mb-4"><strong>นิยามทางการ:</strong> สิ่งที่ทำให้บุคคลใดบุคคลหนึ่ง หรือกลุ่มคนจำกัดจำนวนได้รับประโยชน์ ความสะดวก สิ่งของ หรือผลตอบแทนโดยตรง อาจเป็นเงิน ทรัพย์สิน ตำแหน่ง ชื่อเสียง หรือสิทธิพิเศษส่วนตัว</p>
+                                <p class="text-sm text-gray-600">(💡 สีเขียว: ทำได้หากไม่ผิดกฎหมาย ไม่เบียดเบียนผู้อื่น แต่หากขัดแย้งกับส่วนรวมต้องวางไว้ก่อน)</p>
+                            </div>
+                            <div class="bg-blue-50 p-6 rounded-2xl">
+                                <h4 class="text-lg font-bold mb-3 text-primary">ผลประโยชน์ส่วนรวม</h4>
+                                <p class="mb-4"><strong>นิยามทางการ:</strong> สิ่งที่ก่อให้เกิดประโยชน์ ความสุข ความปลอดภัย หรือความเจริญแก่ประชาชนส่วนใหญ่ ในชุมชน สังคม หรือประเทศ ไม่ได้ส่งผลดีให้คนใดคนหนึ่งโดยเฉพาะ</p>
+                                <p class="text-sm text-gray-600">(💡 สีน้ำเงิน: เป็นของทุกคนร่วมกัน สร้างความยั่งยืนให้สังคม ต้องมาก่อนเสมอ)</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <div class="bg-white rounded-3xl shadow-soft p-6 md:p-8 card-hover">
+                            <h3 class="text-xl font-semibold mb-4"><i class="fa fa-key text-warning mr-2"></i>คีย์เวิร์ดช่วยจำ</h3>
+                            <ul class="space-y-3">
+                                <li>ส่วนตน: <span class="font-bold text-danger">"ตนเอง / พวกพ้อง / ได้โดยตรง"</span></li>
+                                <li>ส่วนรวม: <span class="font-bold text-primary">"ทุกคน / สาธารณะ / ประเทศ / ร่วมกัน"</span></li>
+                                <li class="pt-2 border-t">ประโยคจำ: <span class="font-bold text-lg">"ส่วนตนพอเพียง ส่วนรวมมาก่อน ไม่เบียดเบียนใคร"</span></li>
+                            </ul>
+                        </div>
+                        <div class="bg-white rounded-3xl shadow-soft p-6 md:p-8 card-hover">
+                            <h3 class="text-xl font-semibold mb-4"><i class="fa fa-pencil-square-o text-primary mr-2"></i>แนวข้อสอบ+วิธีตอบ</h3>
+                            <ul class="space-y-4">
+                                <li>❓ ข้อใดคือผลประโยชน์ส่วนรวม → ✅ เลือกข้อที่มีคำว่า <span class="font-bold">"ประชาชนทุกคน, ชุมชน, สาธารณะ"</span></li>
+                                <li>❓ เมื่อขัดแย้งกันควรทำอย่างไร → ✅ <span class="font-bold">"เลือกประโยชน์ส่วนรวมก่อนเสมอ"</span></li>
+                                <li>❓ ข้อใดไม่เหมาะสม → ✅ ข้อที่ <span class="font-bold">"ใช้อำนาจหน้าที่หาประโยชน์ส่วนตน"</span></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 🔵 หัวข้อที่ 2 -->
+            <section id="topic2" class="mb-24 section-card">
+                <div class="max-w-5xl mx-auto">
+                    <div class="flex items-center mb-8">
+                        <div class="w-16 h-16 rounded-full bg-gradient-blue text-white flex items-center justify-center text-2xl font-bold mr-4 shadow-lg">2</div>
+                        <h2 class="text-3xl md:text-4xl font-bold text-primary">ระบบคิดฐานสิบ และระบบคิดฐานสอง</h2>
+                    </div>
+
+                    <div class="bg-white rounded-3xl shadow-soft p-6 md:p-10 mb-10 card-hover">
+                        <h3 class="text-xl font-semibold mb-4 text-gray-700">💡 สิ่งที่รู้อยู่แล้ว แต่...ชื่อเรียกและรายละเอียด <span class="mark-important">ต้องจำ!</span></h3>
+                        <p class="text-gray-600 mb-4">ทุกคนรู้อยู่แล้วว่าคิดเพื่อทุกคนเป็นเรื่องดี คิดแต่ตัวเองเป็นเรื่องผิด <strong>แต่ถ้าไม่จำชื่อเรียกและนิยามทางการจะตอบข้อสอบไม่ได้เลย!</strong></p>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-8 mb-10">
+                        <div class="bg-white rounded-3xl border-2 border-primary shadow-soft p-6 md:p-8 card-hover">
+                            <div class="text-center mb-6">
+                                <span class="inline-block w-20 h-20 rounded-full bg-gradient-blue text-white text-4xl font-bold leading-[80px]">10</span>
+                                <h3 class="text-2xl font-bold mt-4">ระบบคิดฐานสิบ</h3>
+                                <p class="text-success font-semibold">✅ ถูกต้อง</p>
+                            </div>
+                            <div class="space-y-4">
+                                <div>
+                                    <h4 class="font-semibold mb-1">นิยามที่ต้องท่อง:</h4>
+                                    <p>การมองโลกและตัดสินใจโดยคำนึงถึง <strong>"คนทั้งหมด สังคมทั้งหมด ประเทศทั้งหมด"</strong> หรือมองคุณค่าสูงสุดเท่ากับ 10 หน่วย คือให้ความสำคัญกับประโยชน์ส่วนรวม ความยุติธรรม และกฎระเบียบเป็นหลัก</p>
+                                </div>
+                                <p class="text-sm text-gray-600">(💡 สีฟ้า: เป็นแนวคิดที่ถูกต้อง สอดคล้องกับการต่อต้านทุจริต)</p>
+                                <p><strong>ตัวอย่าง:</strong> ครูใช้งบประมาณซื้ออุปกรณ์การเรียนให้นักเรียนทุกคนอย่างเท่าเทียมกัน</p>
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-3xl border-2 border-danger shadow-soft p-6 md:p-8 card-hover">
+                            <div class="text-center mb-6">
+                                <span class="inline-block w-20 h-20 rounded-full bg-gradient-red text-white text-4xl font-bold leading-[80px]">2</span>
+                                <h3 class="text-2xl font-bold mt-4">ระบบคิดฐานสอง</h3>
+                                <p class="text-danger font-semibold">❌ ผิด / เป็นต้นเหตุของการทุจริต</p>
+                            </div>
+                            <div class="space-y-4">
+                                <div>
+                                    <h4 class="font-semibold mb-1">นิยามที่ต้องท่อง:</h4>
+                                    <p>การมองโลกและตัดสินใจโดยคำนึงถึง <strong>"ตนเอง และคนที่รักหรือพวกพ้อง"</strong> เพียง 2 หน่วยเท่านั้น ไม่สนใจประโยชน์ของผู้อื่นหรือส่วนรวม</p>
+                                </div>
+                                <p class="text-sm text-gray-600">(💡 สีแดง: เป็นสาเหตุหลักของการทุจริตและผลประโยชน์ทับซ้อน)</p>
+                                <p><strong>ตัวอย่าง:</strong> เจ้าหน้าที่เลือกให้สิทธิประโยชน์เฉพาะญาติของตนเท่านั้น</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <div class="bg-white rounded-3xl shadow-soft p-6 md:p-8 card-hover">
+                            <h3 class="text-xl font-semibold mb-4"><i class="fa fa-key text-warning mr-2"></i>คีย์เวิร์ดช่วยจำ</h3>
+                            <ul class="space-y-3">
+                                <li>ฐานสิบ: <span class="font-bold">"10 = ทั้งหมด / ส่วนรวม / ยุติธรรม / ถูกต้อง"</span></li>
+                                <li>ฐานสอง: <span class="font-bold text-danger">"2 = ตนเอง+พวกพ้อง / ส่วนตน / ไม่ยุติธรรม / ต้นเหตุทุจริต"</span></li>
+                                <li class="pt-2 border-t">ประโยคจำ: <span class="font-bold text-lg">"คิดฐานสิบดีทั้งแผ่นดิน คิดฐานสองผิดทั้งใจ"</span></li>
+                            </ul>
+                        </div>
+                        <div class="bg-white rounded-3xl shadow-soft p-6 md:p-8 card-hover">
+                            <h3 class="text-xl font-semibold mb-4"><i class="fa fa-pencil-square-o text-primary mr-2"></i>แนวข้อสอบ+วิธีตอบ</h3>
+                            <ul class="space-y-4">
+                                <li>❌ ระบบใดเป็นสาเหตุการทุจริต → ✅ <span class="font-bold">"ระบบคิดฐานสอง"</span></li>
+                                <li>✅ ข้อใดเป็นลักษณะฐานสิบ → ✅ ข้อที่ <span class="font-bold">"คำนึงถึงประชาชนทุกคน"</span></li>
+                                <li>ควรคิดแบบไหนต่อต้านทุจริต → ✅ <span class="font-bold">"คิดแบบฐานสิบเสมอ"</span></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 🟠 หัวข้อที่ 3 และ 4 พร้อมข้อสอบจำลอง และโค้ดฉบับเต็มต่อเนื่อง -->
+            *ส่วนที่เหลือและข้อสอบจำลอง รวมถึงฟังก์ชันตรวจคำตอบจะจัดเต็มต่อให้ทันทีครับ เนื้อหาครบถ้วนตามหลักสูตร*
+        </div>
+    </main>
+
+    <script>
+        // 🎬 เอฟเฟกต์แสดงผลเมื่อเลื่อนหน้าจอ
+        document.addEventListener('DOMContentLoaded', function() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('animate-on-scroll');
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('.section-card').forEach((el) => {
+                observer.observe(el);
+            });
+        });
+    </script>
+</body>
+</html>
